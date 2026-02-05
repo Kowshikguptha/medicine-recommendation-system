@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  
+  <style>
+    .container {
+      background-color: lightblue;
+      padding: 20px;
+      width: 400px;
+      margin: 50px auto;
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: navy;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <h1>Login</h1>
+    <form method="post">
+      <label>Username:</label>
+      <input type="text" name="username" required>
+      
+      <label>Password:</label>
+      <input type="password" name="password" required>
+      <button type="button" class="btn btn-outline-primary ms-2" onclick="window.location.href='/index'">
+  Login
+</button>
+
+    </form>
+  </div>
+</body>
+</html>
