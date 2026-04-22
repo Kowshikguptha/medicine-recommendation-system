@@ -3,11 +3,8 @@ import numpy as np
 import pandas as pd
 import pickle
 
-
 # flask app
 app = Flask(__name__)
-
-
 
 # load databasedataset===================================
 sym_des = pd.read_csv("datasets/symtoms_df.csv")
@@ -61,7 +58,7 @@ def get_predicted_value(patient_symptoms):
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("login.html")
 
 # Define a route for the home page
 @app.route('/predict', methods=['GET', 'POST'])
@@ -113,6 +110,10 @@ def developer():
 @app.route('/blog')
 def blog():
     return render_template("blog.html")
+@app.route("/index")
+def home_page():
+    return render_template("index.html")
+
 @app.route('/login')
 def login():
     return render_template("login.html")

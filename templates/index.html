@@ -55,8 +55,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/blog">Blog</a>
                     </li>
-                    
+                    <li class="nav-item">
+                        <button class="nav-link btn" onclick="window.open('https://www.google.com/maps/search/hospitals+and+pharmacies+near+me', '_blank')">Nearby Hospitals & Stores</button>
+                    </li>
                    
+                
                 </ul>
                 <form class="d-flex" role="search">
                     <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
@@ -91,23 +94,15 @@
         <!-- Display the transcribed text here -->
         <div name="mysysms" id="transcription"></div>
 
-        {% if message %}
+        
         <p>{{ message }}</p>
-        {% endif %}
+
         <br>
 
         <button type="submit" class="btn btn-danger btn-lg" style="width: 100%; padding: 14px; margin-bottom: 5px;">Predict</button>
     </form>
 </div>
 
-
-
-
-
-
-
-
-{% if predicted_disease %}
 
 <!-- Results -->
 <h1 class="text-center my-4 mt-4">Our AI System Results</h1>
@@ -123,8 +118,6 @@
         <button class="toggle-button" data-bs-toggle="modal" data-bs-target="#dietsModal" style="padding:4px; margin: 5px 40px 5px 0; font-size:20px;font-weight:bold; width:140px; border-radius:5px; background:#E5E23D;color:black;">Diets</button>
     </div>
 </div>
-
-{% endif %}
 
 <!-- Disease Modal -->
     <div class="modal fade" id="diseaseModal" tabindex="-1" aria-labelledby="diseaseModalLabel" aria-hidden="true">
@@ -237,6 +230,14 @@
     </div>
 
 
+
+{% if predicted_disease %}
+<script>
+$(document).ready(function() {
+    $('#diseaseModal').modal('show');
+});
+</script>
+{% endif %}
 
         <script>
     const startSpeechRecognitionButton = document.getElementById('startSpeechRecognition');
